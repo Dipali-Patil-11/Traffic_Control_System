@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ super() }}{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block content %}
+<header class="content-header">
+    <h2>AI Control Dashboard</h2>
+    <p>Live statistics and AI decision-making visualization.</p>
+</header>
+
+<div class="grid-container">
+    <!-- AI Control Panel (role="region" for perceivable section) -->
+    <div class="card" id="ai-control-panel" role="region" aria-labelledby="ai-control-heading">
+        <div class="card-header">
+            <h3 id="ai-control-heading">AI Control Status</h3>
+        </div>
+        <div class="card-body">
+            <!-- This will be populated by JS -->
+        </div>
+    </div>
+
+    <!-- Live Alerts Panel (role="region" for perceivable section) -->
+    <div class="card" id="alerts-panel" role="region" aria-labelledby="alerts-heading">
+        <div class="card-header">
+            <h3 id="alerts-heading">Live Alerts</h3>
+            <button class="toggle-button" aria-expanded="true" aria-controls="alerts-collapsible-body">Collapse</button>
+        </div>
+        <div class="card-body collapsible" id="alerts-collapsible-body">
+            <ul id="alerts-list" role="log" aria-live="polite">
+                <!-- Alerts will be populated by JS -->
+                <li class="no-alerts" aria-atomic="true">No active alerts.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Lane Status Panel (role="region" for perceivable section) -->
+<div class="card" id="lane-status-panel" role="region" aria-labelledby="lane-status-heading">
+    <div class="card-header">
+        <h3 id="lane-status-heading">Lane Status & Congestion</h3>
+    </div>
+    <div class="card-body grid-container">
+        <!-- Lane cards with progress rings will be populated by JS -->
+    </div>
+</div>
+
+<!-- Analytics Chart Panel -->
+<div class="card" style="margin-top: 1.5rem;">
+    <div class="card-header">
+        <h3>Vehicle Volume Over Time</h3>
+        <div class="filter-group" role="group" aria-label="Chart data time period">
+            <button class="filter-btn active" data-period="daily">Daily</button>
+            <button class="filter-btn" data-period="weekly">Weekly</button>
+            <button class="filter-btn" data-period="monthly">Monthly</button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="chart-container">
+            <div id="chart-loader" class="skeleton-loader"></div>
+            <canvas id="trafficChart" role="img" aria-label="A line chart showing vehicle volume over time."></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+<!-- Socket.IO client library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.0/socket.io.min.js"></script>
+{% endblock %}

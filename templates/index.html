@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Camera Grid - {{ super() }}{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<header class="content-header">
+    <h2>Live Camera Feeds</h2>
+    <p>Real-time visual monitoring of all lanes.</p>
+</header>
+
+<section class="camera-grid">
+    <div class="grid-container">
+        <!-- Camera Card 1 -->
+        <div class="cam-card">
+            <div class="card-image-container">
+                <img src="{{ url_for('static', filename='images/traffic-view-1.jpg') }}" alt="Camera feed for Lane 1">
+                <div class="card-image-overlay">
+                    <span class="cam-title">Camera 1</span>
+                    <button class="expand-btn" aria-label="Expand Camera 1">🔍</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <h4>Lane 1 - North</h4>
+                <p>Vehicles: <span class="vehicle-count">0</span></p>
+            </div>
+            <div class="card-footer">
+                <span class="timestamp">--:--:-- --</span>
+                <button class="disable-btn">Disable</button>
+            </div>
+        </div>
+        <!-- Camera Card 2 -->
+        <div class="cam-card">
+            <div class="card-image-container">
+                <img src="{{ url_for('static', filename='images/traffic-view-2.jpg') }}" alt="Camera feed for Lane 2">
+                <div class="card-image-overlay">
+                    <span class="cam-title">Camera 2</span>
+                    <button class="expand-btn" aria-label="Expand Camera 2">🔍</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <h4>Lane 2 - East</h4>
+                <p>Vehicles: <span class="vehicle-count">0</span></p>
+            </div>
+            <div class="card-footer">
+                <span class="timestamp">--:--:-- --</span>
+                <button class="disable-btn">Disable</button>
+            </div>
+        </div>
+        <!-- Camera Card 3 -->
+        <div class="cam-card">
+            <div class="card-image-container">
+                <img src="{{ url_for('static', filename='images/traffic-view-3.jpg') }}" alt="Camera feed for Lane 3">
+                <div class="card-image-overlay">
+                    <span class="cam-title">Camera 3</span>
+                    <button class="expand-btn" aria-label="Expand Camera 3">🔍</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <h4>Lane 3 - South</h4>
+                <p>Vehicles: <span class="vehicle-count">0</span></p>
+            </div>
+            <div class="card-footer">
+                <span class="timestamp">--:--:-- --</span>
+                <button class="disable-btn">Disable</button>
+            </div>
+        </div>
+        <!-- Camera Card 4 -->
+        <div class="cam-card">
+            <div class="card-image-container">
+                <img src="{{ url_for('static', filename='images/traffic-view-4.jpg') }}" alt="Camera feed for Lane 4">
+                <div class="card-image-overlay">
+                    <span class="cam-title">Camera 4</span>
+                    <button class="expand-btn" aria-label="Expand Camera 4">🔍</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <h4>Lane 4 - West</h4>
+                <p>Vehicles: <span class="vehicle-count">0</span></p>
+            </div>
+            <div class="card-footer">
+                <span class="timestamp">--:--:-- --</span>
+                <button class="disable-btn">Disable</button>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="{{ url_for('static', filename='js/camera-grid.js') }}" defer></script>
+<!-- Socket.IO client library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.0/socket.io.min.js"></script>
+
+<!-- Modal for expanded camera view -->
+<div id="camera-modal" class="modal-container">
+    <span class="modal-close-btn" aria-label="Close expanded view">&times;</span>
+    <img class="modal-content" id="modal-image" alt="Expanded camera view">
+    <div id="modal-caption"></div>
+</div>
+{% endblock %}

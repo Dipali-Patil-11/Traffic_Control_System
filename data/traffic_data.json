@@ -1,0 +1,8 @@
+{
+  "lanes": [
+    {"name": "Lane 1", "count": 23, "status": "Normal"},
+    {"name": "Lane 2", "count": 45, "status": "Congested"},
+    {"name": "Lane 3", "count": 19, "status": "Normal"},
+    {"name": "Lane 4", "count": 8, "status": "Clear"}
+  ]
+}

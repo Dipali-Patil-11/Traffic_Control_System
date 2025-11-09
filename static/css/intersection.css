@@ -1,0 +1,138 @@
+/* Intersection Visualization Styles */
+
+:root {
+    --road-width: 100px;
+    --light-size: 20px;
+    --light-gap: 5px;
+}
+
+.intersection-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-color: var(--bg-primary);
+    flex-grow: 1;
+}
+
+.intersection {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    background-color: #2a9d8f; /* Grassy area */
+    border-radius: 8px;
+}
+
+/* Roads */
+.road {
+    position: absolute;
+    background-color: #495057;
+}
+
+.road.horizontal {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: var(--road-width);
+    transform: translateY(-50%);
+}
+
+.road.vertical {
+    top: 0;
+    left: 50%;
+    width: var(--road-width);
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+/* Traffic Light Groups */
+.light-group {
+    position: absolute;
+    display: flex;
+    gap: var(--light-gap);
+    background-color: #212529;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.light-group.top {
+    bottom: calc(50% + var(--road-width) / 2 + 10px);
+    left: calc(50% + var(--road-width) / 2 + 10px);
+    flex-direction: column;
+}
+
+.light-group.right {
+    top: calc(50% + var(--road-width) / 2 + 10px);
+    left: calc(50% + var(--road-width) / 2 + 10px);
+}
+
+.light-group.bottom {
+    top: calc(50% + var(--road-width) / 2 + 10px);
+    right: calc(50% + var(--road-width) / 2 + 10px);
+    flex-direction: column;
+}
+
+.light-group.left {
+    bottom: calc(50% + var(--road-width) / 2 + 10px);
+    right: calc(50% + var(--road-width) / 2 + 10px);
+}
+
+/* Individual Lights */
+.light {
+    width: var(--light-size);
+    height: var(--light-size);
+    border-radius: 50%;
+    background-color: #343a40; /* Off state */
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.light.red {
+    background-color: #dc3545;
+}
+
+.light.yellow {
+    background-color: #ffc107;
+}
+
+.light.green {
+    background-color: #28a745;
+}
+
+.light:not(.active) {
+    opacity: 0.3;
+}
+
+.light.active {
+    box-shadow: 0 0 15px 5px currentColor;
+}
+
+/* Vehicle Animation */
+.car {
+    position: absolute;
+    width: 15px;
+    height: 30px;
+    background-color: var(--accent-primary);
+    border-radius: 4px;
+    border: 1px solid var(--text-primary);
+    z-index: 10;
+}
+
+@keyframes drive-down {
+    from { top: -40px; left: calc(50% - var(--road-width) / 2.5); }
+    to   { top: 440px; left: calc(50% - var(--road-width) / 2.5); }
+}
+
+@keyframes drive-up {
+    from { top: 440px; left: calc(50% + var(--road-width) / 4 - 15px); }
+    to   { top: -40px; left: calc(50% + var(--road-width) / 4 - 15px); }
+}
+
+@keyframes drive-right {
+    from { left: -40px; top: calc(50% + var(--road-width) / 4); transform: rotate(90deg); }
+    to   { left: 440px; top: calc(50% + var(--road-width) / 4); transform: rotate(90deg); }
+}
+
+@keyframes drive-left {
+    from { left: 440px; top: calc(50% - var(--road-width) / 2.5); transform: rotate(90deg); }
+    to   { left: -40px; top: calc(50% - var(--road-width) / 2.5); transform: rotate(90deg); }
+}

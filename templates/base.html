@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Traffic System{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="container">
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>Smart Traffic Management System</h1>
+        </div>
+        <nav class="tabs">
+            <a href="{{ url_for('index') }}" class="tab {% if request.endpoint == 'index' %}active{% endif %}">Camera Grid</a>
+            <a href="{{ url_for('dashboard') }}" class="tab {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('intersection') }}" class="tab {% if request.endpoint == 'intersection' %}active{% endif %}">Intersection</a>
+        </nav>
+        <div class="theme-toggle-container">
+            <button id="theme-toggle" aria-label="Switch color theme">Switch Theme</button>
+        </div>
+    </aside>
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+</body>
+</html>

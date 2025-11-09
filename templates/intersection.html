@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Intersection - {{ super() }}{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/intersection.css') }}">
+{% endblock %}
+
+{% block content %}
+<header class="content-header">
+    <h2>Live Intersection Visualization</h2>
+    <p>An animated view of traffic flow and signal control.</p>
+</header>
+
+<div class="intersection-container">
+    <div class="intersection">
+        <!-- Roads -->
+        <div class="road horizontal"></div>
+        <div class="road vertical"></div>
+
+        <!-- Lanes (for vehicle animations) -->
+        <div class="lane top"></div>
+        <div class="lane right"></div>
+        <div class="lane bottom"></div>
+        <div class="lane left"></div>
+
+        <!-- Traffic Lights -->
+        <div class="light-group top">
+            <div class="light red active"></div>
+            <div class="light yellow"></div>
+            <div class="light green"></div>
+        </div>
+        <div class="light-group right">
+            <div class="light red"></div>
+            <div class="light yellow"></div>
+            <div class="light green active"></div>
+        </div>
+        <div class="light-group bottom">
+            <div class="light red active"></div>
+            <div class="light yellow"></div>
+            <div class="light green"></div>
+        </div>
+        <div class="light-group left">
+            <div class="light red"></div>
+            <div class="light yellow"></div>
+            <div class="light green active"></div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/intersection.js') }}" defer></script>
+{% endblock %}
